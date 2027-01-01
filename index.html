@@ -8,30 +8,91 @@
 <meta name="description" content="敏建哲的个人作品集。两个抖音账号累计播放 2,109 万次，独立游戏《雾港：禁止降落》《奶了个锅》，以及抖音兴趣卡和开源 AI 工具。">
 <meta property="og:title" content="敏建哲 MJZ · 个人作品集">
 <meta property="og:description" content="账号运营、个人独立游戏、抖音兴趣卡与开源 Skill。">
-<meta property="og:image" content="https://esa-m-jz.github.io/cover.jpg?v=5.2">
+<meta property="og:image" content="https://esa-m-jz.github.io/cover.jpg?v=5.4">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg?v=5.2" type="image/svg+xml">
-<link rel="preload" as="image" href="studio/figure.webp?v=5.2" fetchpriority="high">
-<link rel="preload" href="fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="folio.css?v=5.2">
-<link rel="stylesheet" href="studio/scene.css?v=5.2">
+<link rel="icon" href="mark.svg?v=5.4" type="image/svg+xml">
+<link rel="preload" as="image" href="studio/figure.webp?v=5.4" fetchpriority="high">
+<link rel="preload" href="fonts/zh.woff2?v=5.4" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="folio.css?v=5.4">
+<link rel="stylesheet" href="studio/scene.css?v=5.4">
 <link rel="stylesheet" href="glass.css">
-<link rel="stylesheet" href="studio/chapters.css?v=5.2">
-<link rel="stylesheet" href="studio/klein.css?v=5.2">
+<link rel="stylesheet" href="studio/chapters.css?v=5.4">
+<link rel="stylesheet" href="studio/klein.css?v=5.4">
 <script>try{const m=localStorage.getItem('mjz.motion');document.documentElement.classList.toggle('still',m?m==='off':matchMedia('(prefers-reduced-motion: reduce)').matches)}catch{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')}</script>
 <script defer src="rules.js"></script>
-<script defer src="work.js?v=5.2"></script>
-<script defer src="studio/model.js?v=5.2"></script>
-<script defer src="studio/cpu.js?v=5.2"></script>
-<script defer src="studio/actor.js?v=5.2"></script>
-<script defer src="atmosphere.js?v=5.2"></script>
+<script defer src="studio/travel.js"></script>
+<script defer src="work.js?v=5.4"></script>
+<script defer src="studio/model.js?v=5.4"></script>
+<script defer src="studio/cpu.js?v=5.4"></script>
+<script defer src="studio/actor.js?v=5.4"></script>
+<script defer src="atmosphere.js?v=5.4"></script>
 <script defer src="glass.js"></script>
 <script defer src="studio/gsap.min.js"></script>
 <script defer src="studio/ScrollTrigger.min.js"></script>
-<script defer src="studio/motion.js?v=5.2"></script>
-<script defer src="studio/tour.js?v=5.2"></script>
+<script defer src="studio/motion.js?v=5.4"></script>
+<script defer src="studio/tour.js?v=5.4"></script>
+<link rel="stylesheet" href="studio/portrait.css?v=5.4">
+<link rel="stylesheet" href="studio/editorial.css?v=5.4">
+<script defer src="studio/entry.js?v=5.4.1"></script>
 </head>
 <body id="home">
+<div id="mjHello" hidden>
+ <svg viewBox="0 0 429 190" role="img" aria-label="Hello" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs><linearGradient id="mjInk" x1="0" x2="1" y1="0.2" y2=".75"><stop stop-color="#103aab"/><stop offset=".52" stop-color="#2355db"/><stop offset="1" stop-color="#00288e"/></linearGradient></defs>
+ <path stroke="url(#mjInk)" stroke-width="8.6" pathLength="1" d="M16 120 C39 110 72 84 84 55 C97 23 78 16 64 46 C52 71 45 111 36 143 C44 116 70 82 86 91 C100 99 73 136 91 142 C105 148 121 127 130 118 C177 104 165 77 146 87 C121 99 105 145 136 147 C169 149 216 72 220 43 C224 13 201 25 188 60 C176 92 159 152 192 142 C216 135 268 51 263 30 C259 14 242 34 230 67 C218 100 210 142 231 143 C248 144 260 115 277 100 C291 87 316 88 313 110 C310 134 278 159 267 137 C260 121 280 94 292 94 C300 95 304 111 326 112 C353 114 376 102 407 76"/>
+ </svg>
+ <button type="button" aria-label="跳过开场动画">跳过</button>
+</div>
+<script>(()=>{
+ 'use strict';
+ const host=document.getElementById('mjHello');
+ const skip=host.querySelector('button');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const key='mjz.intro.hello.v1';
+ let timeout,played=false,previous=null;
+ function first(){
+  if(played)return false;
+  played=true;
+  for(const area of ['localStorage','sessionStorage']){
+   try{
+    const memory=window[area];
+    if(memory.getItem(key)==='1')return false;
+    memory.setItem(key,'1');
+    if(memory.getItem(key)==='1')return true;
+   }catch{}
+  }
+  return true;
+ }
+ function stop(){
+  clearTimeout(timeout);
+  if(host.hidden)return;
+  const active=document.activeElement===skip;
+  host.hidden=true;
+  if(active)(previous||document.querySelector('.logo'))?.focus({preventScroll:true});
+  previous=null;
+ }
+ function hello(replay=false){
+  stop();
+  if(!replay && ((location.hash && location.hash!=='#home') || !first()))return false;
+  const calm=motion.matches||document.documentElement.classList.contains('still');
+  if(calm&&!replay)return false;
+  if(replay)previous=document.activeElement;
+  host.hidden=false;
+  timeout=setTimeout(stop,calm?1300:2140);
+  return true;
+ }
+ host.addEventListener('animationend',e=>{if(e.target===host&&e.animationName==='mjLift')stop()});
+ skip.addEventListener('click',stop);
+ document.addEventListener('keydown',e=>{if(!host.hidden&&e.key==='Escape'){e.preventDefault();stop()}});
+ document.addEventListener('focusin',e=>{if(!host.hidden&&!host.contains(e.target))stop()});
+ window.addEventListener('wheel',stop,{passive:true});
+ window.addEventListener('touchmove',stop,{passive:true});
+ window.addEventListener('pagehide',stop);
+ window.addEventListener('hashchange',stop);
+ motion.addEventListener?.('change',stop);
+ document.addEventListener('mjz:hello',()=>hello(true));
+ hello();
+})();</script>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8A11.35 11.35 0 0 0 8.41 22.9c.57.1.78-.25.78-.55v-2.18c-3.19.7-3.85-1.36-3.85-1.36-.52-1.32-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.75 1.18 1.75 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.41-1.25.73-1.54-2.54-.28-5.21-1.27-5.21-5.63 0-1.24.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.04 0 0 .96-.31 3.14 1.17 1.83-.5 3.84-.5 5.7 0 2.18-1.48 3.14-1.17 3.14-1.17.62 1.59.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.07 0 4.37-2.68 5.34-5.22 5.63.41.36.78 1.06.78 2.12v3.2c0 .3.21.65.79.55A11.35 11.35 0 0 0 12 .8Z"/></symbol>
@@ -66,7 +127,7 @@
 <canvas id="aura" aria-hidden="true"></canvas>
 <div class="avatarScene"><div id="rig">
 <button id="actor" aria-label="敏建哲的 3D 手办，移动鼠标或滑动手指，让视线和头部跟随。轻点脸颊眨眼，点鼻子点头。">
-<img alt="" src="studio/figure.webp?v=5.2" fetchpriority="high" draggable="false"><canvas aria-hidden="true"></canvas>
+<img alt="" src="studio/figure.webp?v=5.4" fetchpriority="high" draggable="false"><canvas aria-hidden="true"></canvas>
 </button>
 </div></div>
 <div class="pins" role="group" aria-label="互动作品导航">
@@ -85,6 +146,7 @@
 </div>
 <div class="identity">
 <h1 id="name" aria-label="敏建哲"><span>敏</span><span>建</span><span>哲</span></h1>
+<div class="byline" lang="en">JIANZHE <i>MIN</i></div>
 <div class="role"><span>AI 内容创作者<i></i>独立游戏开发者</span></div>
 </div>
 <div class="figures">
@@ -101,9 +163,10 @@
 <div class="case">
 <span class="label">文旅短视频 &nbsp; / &nbsp; 独立运营</span>
 <h3><button data-open="travel">Esa_M <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button></h3>
-<div class="results"><span><b>1,399 万</b>累计播放</span><span><b>24%</b>完播率</span><span><b>11 条</b>作品</span></div>
+<div class="results"><span><b>1,399 万</b>累计播放</span><span><b>24%</b>完播率</span><span><b>11 条</b>账号作品总数</span></div>
 <p>我独立完成选题、拍摄、剪辑和发布。《又见平遥》里，我把演员转身的瞬间剪在锣鼓的重拍上，配上“封建世家选妻流程”。这条视频获得了 30.3 万次分享。</p>
-<button class="line" data-open="travel">看 8 条作品与数据 <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></button>
+<details class="origin"><summary>账号定位与运营方法</summary><div><h4>我不拍风景，我替一座城市说它想说的话。</h4><dl><div><dt>定位</dt><dd>用一句话给一座城市下定义：本地人认、外地人想驳。</dd></div><div><dt>方法</dt><dd>先写文案再开机；只给事实，不给结论，把解释权交给评论区。</dd></div><div><dt>产出</dt><dd>11 条作品 · 1,399 万播放 · 8 座城市 · 单条最高 867.6 万</dd></div><div><dt>一个人</dt><dd>选题、拍摄、剪辑、配乐、发布，全部独立完成，无团队无投放。</dd></div></dl></div></details>
+<button class="line" data-open="travel">看 8 篇复盘与 7 条评论摘录 <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></button>
 </div>
 </article>
 <article class="account">
@@ -124,27 +187,27 @@
 <span class="label">5V5 战术射击 &nbsp; / &nbsp; TapTap 测试</span>
 <h3>雾港：禁止降落</h3>
 <p>暮色下的机场，两支队伍争夺跑道。引导方要开启信标，掩护飞机降落。拦截方要在飞机落地前夺回这片区域，迫使飞机复飞。</p>
-<div class="actions"><a class="pill" href="https://www.taptap.cn/app/1249909" target="_blank" rel="noopener">TapTap 试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><button class="line" data-open="fog">游戏画面 <svg class="icon" aria-hidden="true"><use href="#arr"/></svg></button></div>
+<div class="actions"><a class="pill" data-play="fog" href="https://www.taptap.cn/app/1249909" target="_blank" rel="noopener">TapTap 试玩入口 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><a class="line" href="https://www.taptap.cn/app/1249909" target="_blank" rel="noopener">官方详情 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
 </article>
 <article>
 <button data-open="pot" class="gameart hotpot" aria-label="浏览奶了个锅实机截图"><img loading="lazy" src="media/pot0.jpg" alt="奶了个锅"><span><svg class="icon" aria-hidden="true"><use href="#grow"/></svg> 实机截图</span></button>
 <span class="label">物理三消 &nbsp; / &nbsp; TapTap 测试</span>
 <h3>奶了个锅</h3>
 <p>转一转食材，让三块豆腐挨到一起。锅里的小家伙偶尔会把食材扔出去，在半空点一下，就能把差点飞走的肥牛卷救回来。</p>
-<div class="actions"><a class="pill" href="https://www.taptap.cn/app/1246768" target="_blank" rel="noopener">TapTap 试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><a class="line" href="https://esa-m-jz.github.io/nailegeguo/" target="_blank" rel="noopener">体验早期原型 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
+<div class="actions"><a class="pill" data-play="pot" href="https://esa-m-jz.github.io/nailegeguo/" target="_blank" rel="noopener">试玩网页原型 <svg class="icon" aria-hidden="true"><use href="#play"/></svg></a><a class="line" data-play="potapp" href="https://www.taptap.cn/app/1246768" target="_blank" rel="noopener">TapTap 试玩入口 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
 </article>
 </div></div></section>
 <section id="cards" class="section night"><div class="wrap">
 <div class="sectiontitle"><div><span>MICRO INTERACTIONS</span><h2>抖音兴趣卡</h2></div><p>只用点击，怎么分辨糯玉米的软和冰壳的脆？</p></div>
 <div class="duo">
-<article class="toy corn">
-<a class="fruit" href="https://esa-m-jz.github.io/waxy-corn-squish/?v=yumibobo-final" target="_blank" rel="noopener" aria-label="试玩玉米啵啵"><img src="assets/corn.webp" loading="lazy" alt="糯玉米"></a>
-<div><h3>玉米啵啵</h3><p>点中间，玉米粒爆浆。点在边缘，淀粉沿着受力方向挤出来。</p>
-<a class="line" href="https://esa-m-jz.github.io/waxy-corn-squish/?v=yumibobo-final" target="_blank" rel="noopener">点开试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div></article>
-<article class="toy grapes">
-<a class="fruit" href="https://esa-m-jz.github.io/ice-shell-grapes/" target="_blank" rel="noopener" aria-label="试玩冰壳葡萄"><img src="assets/grapes.webp" loading="lazy" alt="一串冰葡萄"></a>
+<article class="toy corn" data-card-id="card_7725365817814289187_ext">
+<a class="fruit" data-play="corn" href="https://esa-m-jz.github.io/waxy-corn-squish/?v=yumibobo-final" target="_blank" rel="noopener" aria-label="试玩菠菠玉米"><img src="assets/corn.webp" loading="lazy" alt="糯玉米"></a>
+<div><h3>菠菠玉米</h3><small>网页版《玉米啵啵》</small><p>点中间，玉米粒爆浆。点在边缘，淀粉沿着受力方向挤出来。</p>
+<a class="line" data-play="corn" href="https://esa-m-jz.github.io/waxy-corn-squish/?v=yumibobo-final" target="_blank" rel="noopener">立即试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div></article>
+<article class="toy grapes" data-card-id="card_7725070571322559272_ext">
+<a class="fruit" data-play="grapes" href="https://esa-m-jz.github.io/ice-shell-grapes/?v=48f91d2" target="_blank" rel="noopener" aria-label="试玩冰壳葡萄"><img src="assets/grapes.webp" loading="lazy" alt="一串冰葡萄"></a>
 <div><h3>冰壳葡萄</h3><p>在同一个位置连点几下。先是细小的裂纹，再掉下碎冰，最后才挤出果汁。</p>
-<a class="line" href="https://esa-m-jz.github.io/ice-shell-grapes/" target="_blank" rel="noopener">点开试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div></article>
+<a class="line" data-play="grapes" href="https://esa-m-jz.github.io/ice-shell-grapes/?v=48f91d2" target="_blank" rel="noopener">立即试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div></article>
 </div></div></section>
 <section id="skills" class="section night"><div class="wrap">
 <div class="sectiontitle"><div><span>OPEN SOURCE</span><h2>Skill 与工具</h2></div><p>做游戏时反复遇到的问题，我写成了三个开源工具。</p></div>
@@ -176,4 +239,9 @@
 </div>
 </dialog>
 <dialog id="zoom" aria-label="大图预览"><button id="back" aria-label="退出大图"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><img alt=""></dialog>
+<dialog id="playroom" aria-labelledby="playtitle">
+<div class="player">
+  <div class="playtop"><h2 id="playtitle"></h2><a id="outside" target="_blank" rel="noopener">新窗口打开 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><button type="button" id="playclose" aria-label="退出试玩" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div id="playspace"></div>
+</div></dialog>
 </body></html>

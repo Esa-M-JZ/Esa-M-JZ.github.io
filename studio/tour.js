@@ -6,10 +6,11 @@
  const topics={
   works:['SOCIAL MEDIA','账号运营','54 条作品，2,109 万次播放。我独立运营文旅账号 Esa_M，也和搭档一起为 Again 创作 AI 头像。','看两个账号的作品',[['travel','Esa_M','img/p04.webp'],['again','Again','img/p16.webp']]],
   games:['INDIE GAMES','独立游戏','从火锅里的物理三消，到雾中机场的 5 对 5 战术对抗。两款独立游戏都能在 TapTap 试玩。','去看游戏与试玩入口',[['fog','雾港：禁止降落','media/tap0.jpg'],['pot','奶了个锅','media/pot0.jpg']]],
-  cards:['DOUYIN','抖音兴趣卡','同样点一下，玉米粒挤出软糯的淀粉，葡萄外面的冰壳却会裂开。这两种手感都可以试试。','看看交互设计',[['.corn .fruit','玉米啵啵','assets/corn.webp'],['.grapes .fruit','冰壳葡萄','assets/grapes.webp']]],
+  cards:['DOUYIN','抖音兴趣卡','同样点一下，玉米粒挤出软糯的淀粉，葡萄外面的冰壳却会裂开。这两种手感都可以试试。','看看交互设计',[['.corn .fruit','菠菠玉米','assets/corn.webp'],['.grapes .fruit','冰壳葡萄','assets/grapes.webp']]],
   skills:['OPEN SOURCE','Skill 与工具','给任务挑选合适的 Skill，检查游戏误触，估算开发耗时。我把常用的三个步骤写成了开源工具。','试用三个工具',[]],
   about:['MIN JIANZHE','关于我','我是敏建哲，学播音与主持艺术，辅修 AI 产品设计与研发。我喜欢拍下城市里的瞬间，也喜欢观察玩家第一局会点哪里。','读我的故事',[]]
  };
+ function remember(mode,hash){try{history[mode](null,'',hash)}catch{}}
  let current='',last=null;
  const reduced=()=>document.documentElement.classList.contains('still');
  function camera(){
@@ -53,8 +54,8 @@
    for(const [target,text,image] of links){
     const trial=target.startsWith('.');
     const item=document.createElement(trial?'a':'button');
-    if(trial){item.href=document.querySelector(target).href;item.target='_blank';item.rel='noopener';item.setAttribute('aria-label','试玩'+text)}
-    else item.onclick=()=>openWork(target);
+    if(trial){item.dataset.play=document.querySelector(target).dataset.play;item.href=document.querySelector(target).href;item.target='_blank';item.rel='noopener';item.setAttribute('aria-label','试玩'+text)}
+    else if(key==='games')item.onclick=()=>launchGame(target);else item.onclick=()=>openWork(target);
     const thumb=new Image();thumb.alt='';thumb.src=image;
     item.append(thumb,document.createTextNode(text));previews.append(item)
    }
@@ -73,12 +74,12 @@
   const rect=(pin.offsetWidth?pin:origin).getBoundingClientRect();
   document.dispatchEvent(new CustomEvent('mjz:focus',{detail:{x:rect.width?rect.left+rect.width/2:hero.clientWidth*.48,y:rect.width?rect.top+rect.height/2:hero.clientHeight*.4}}));
   paint(key);
-  if(location.hash!=='#pin-'+key)history.pushState(null,'','#pin-'+key);
+  if(location.hash!=='#pin-'+key)remember('pushState','#pin-'+key);
   if(origin.closest('nav')||origin.classList.contains('pin'))title.focus({preventScroll:true});
  }
  function back(restore=true){
   paint('');
-  if(restore){history.pushState(null,'','#home');(last?.offsetWidth?last:document.querySelector('#actor')).focus({preventScroll:true})}
+  if(restore){remember('pushState','#home');(last?.offsetWidth?last:document.querySelector('#actor')).focus({preventScroll:true})}
  }
  function route(){
   const key=location.hash.slice(5);
@@ -101,13 +102,13 @@
  more.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey)return;
   const target=document.getElementById(current);
-  e.preventDefault();history.pushState(null,'','#'+current);
+  e.preventDefault();remember('pushState','#'+current);
   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
   target.scrollIntoView({behavior:reduced()?'instant':'smooth'});
  });
  window.addEventListener('scroll',()=>{
   if(current&&scrollY>hero.clientHeight*.85){
-   if(location.hash.startsWith('#pin-'))history.replaceState(null,'','#home');
+   if(location.hash.startsWith('#pin-'))remember('replaceState','#home');
    back(false);
   }
  },{passive:true});

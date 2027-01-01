@@ -6,14 +6,7 @@ const domImg=i=>'img/p'+String(i).padStart(2,'0')+'.webp';
 const channels={2:'https://v.douyin.com/9ybnyvJCFcI/',3:'https://v.douyin.com/MxZMH6SwmaY/'};
 
 const exhibits={
- travel:{title:'Esa_M · 文旅短视频',qr:2,items:[[4,"又见平遥 · 选妻","867.6 万","39.4 万","在侧幕拍了三遍，最后把演员转身的瞬间对准了锣鼓的重拍。","5,265","30.3 万"],
-[5,"烟台 · 养马岛","278.9 万","25.6 万","为了拍到海水底下的沙纹，我在岛上等了两天，等到正午水最透的时候。","4,793","1.9 万"],
-[6,"青岛 · 城市美学","128.2 万","7.2 万","沿海边找机位，等下午四点的逆光落在玻璃幕墙上。","1,536","1.4 万"],
-[7,"甘南 · 高原雪山","77.5 万","约 3.1 万","先给观众看雪山，再揭晓拍摄地点是我的家乡甘南。我选了云刚漫过山脊的那一分钟。","约 1,200","1.1 万"],
-[8,"北京 · 深夜国贸","24.1 万","约 1.3 万","我在天桥上等到写字楼的灯亮了一半。画面上只留了一个问题，“在国贸上班的都是什么人？”","约 620","约 3,400"],
-[9,"成都 · 城市质感","12.8 万","约 7,000","我把镜头留给傍晚的蓝调时刻，等楼里的灯一盏盏亮起来。","约 310","约 1,800"],
-[10,"北京 · 故宫角楼","6.4 万","约 3,600","十月的银杏和红墙只需要一个日期。“10 月 20 日，北平的秋。”","约 150","约 900"],
-[11,"成都 · 麓湖","3.3 万","约 1,800","把我心中成都必去的地方留给正在做旅行攻略的人。","约 90","约 420"]]},
+ travel:{title:'Esa_M · 文旅短视频',qr:2,notes:fieldNotes,items:fieldNotes.map((w,i)=>[i+4,w.title,w.play+" 万",w.like,w.why,w.cmt,w.share])},
  again:{title:'Again · AI 头像',qr:3,items:[[16,"双子 · 军官","120 万","11.9 万","十组素材里只挑了这一组。制服和帽檐能让人一眼认出两个人是一对，发色和光线又各有区别。","2,593","3.9 万"],
 [17,"银发","95.7 万","10.2 万","白发、白裙和浅色背景挨在一起。选图时，我先看发丝轮廓能不能从背景里分出来。","2,179","3 万"],
 [18,"白纱","93.3 万","9.9 万","这组图收到了 4,201 条评论。文案只留了一句“时间会让所有事锐利”，让大家自己理解这对双子。","4,201","3.9 万"],
@@ -65,6 +58,14 @@ function autoplay(value){
  auto.setAttribute('aria-label',value?'暂停轮播':'自动轮播');
  subtitle.setAttribute('aria-live',value?'off':'polite');schedule();
 }
+function storyHTML(w){
+ const counts=[[w.play+' 万','播放'],[w.like,'点赞'],[w.cmt,'评论'],[w.share,'分享']];
+ return '<div class="where">'+w.city+'</div><h3>'+w.title+'</h3><div class="original">“'+w.quote+'”</div>'+
+ '<div class="measures">'+counts.map(([value,k])=>'<div><b>'+value+'</b><small>'+k+'</small></div>').join('')+'</div>'+
+ '<h4>创作复盘</h4><p>'+w.why+'</p>'+
+ (w.cmts.length?'<h4>评论区摘录</h4><ul class="replies">'+w.cmts.map(c=>'<li><span>'+c.g+(c.n==='—'?'':' · '+c.n+' 赞')+'</span><p>'+c.t+'</p></li>').join('')+'</ul>':'')+
+ '<small class="provenance">数据来自抖音创作者中心。标有 ≈ 的数字按同账号公开比例推算，非后台原始值。</small>';
+}
 function go(next,keep=false){
  if(!keep)autoplay(false);
  target=next;
@@ -72,7 +73,8 @@ function go(next,keep=false){
  $('#count').textContent=two(p+1)+' / '+two(total);
  panels.forEach((el,i)=>{el.tabIndex=i===p?0:-1;el.classList.toggle('front',i===p);el.setAttribute('aria-label',(i===p?'放大':'查看')+el.firstChild.alt)});
  dots.forEach((el,i)=>el.setAttribute('aria-pressed',i===p));
- subtitle.innerHTML=active.qr?'<h3>'+name+'</h3><div class="measures">'+[[views,'播放'],[likes,'点赞'],[comments,'评论'],[shares,'分享']].map(([value,k])=>'<div><b>'+value+'</b><small>'+k+'</small></div>').join('')+'</div><p>'+why+'</p>':'';
+ subtitle.innerHTML=active.notes?storyHTML(active.notes[p]):active.qr?'<h3>'+name+'</h3><div class="measures">'+[[views,'播放'],[likes,'点赞'],[comments,'评论'],[shares,'分享']].map(([value,k])=>'<div><b>'+value+'</b><small>'+k+'</small></div>').join('')+'</div><p>'+why+'</p>':'';
+ if(active.notes){subtitle.scrollTop=0;if(!keep)modal.scrollTop=0}
  if(!frame)frame=requestAnimationFrame(glide);
  schedule();
 }
@@ -88,6 +90,8 @@ function enlarge(){
 }
 function openWork(key){
  active=exhibits[key];total=active.items.length;target=phase=0;pointer=null;
+ modal.classList.toggle('fieldbook',!!active.notes);
+ if(active.notes){subtitle.tabIndex=0;subtitle.setAttribute('aria-label','作品数据、创作复盘与评论')}else{subtitle.removeAttribute('tabindex');subtitle.removeAttribute('aria-label')}
  modal.classList.toggle('game',!!active.tap);
  slides.classList.toggle('landscape',!!active.wide);
  $('#viewerTitle').textContent=active.title;
@@ -96,9 +100,10 @@ function openWork(key){
  panels=all('.poster');dots=all('#steps button');
  panels.forEach((el,i)=>el.onclick=()=>i===wrapIndex(target)?enlarge():pick(i));
  dots.forEach((el,i)=>el.onclick=()=>pick(i));
- $('#related').innerHTML=active.qr?'<a '+fresh+' href="'+channels[active.qr]+'"><img src="'+domImg(active.qr)+'" alt="抖音主页码">在抖音查看 @'+active.title.split(' ')[0]+' '+icon('ne')+'</a>':'<a class="pill" '+fresh+' href="https://www.taptap.cn/app/'+active.tap+'">TapTap 试玩 '+icon('ne')+'</a>';
- modal.showModal();modal.scrollTop=0;
- autoplay(!reduce.matches);go(0,true);render();
+ if(active.qr)$('#related').innerHTML='<a '+fresh+' href="'+channels[active.qr]+'"><img src="'+domImg(active.qr)+'" alt="抖音主页码">在抖音查看 @'+active.title.split(' ')[0]+' '+icon('ne')+'</a>';
+ if(active.tap)$('#related').innerHTML=document.querySelector('#games [data-play="'+(key==='fog'?'fog':'pot')+'"]').parentElement.outerHTML;
+ modal.showModal();modal.scrollTop=0;subtitle.scrollTop=0;
+ autoplay(!reduce.matches&&!active.notes);go(0,true);render();
 }
 all('[data-open]').forEach(b=>b.onclick=()=>openWork(b.dataset.open));
 $('#close').onclick=()=>modal.close();

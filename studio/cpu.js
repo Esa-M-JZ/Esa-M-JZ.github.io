@@ -3,12 +3,13 @@
 (function(root){
 'use strict';
 const {sin,cos,max,min,abs,ceil,floor}=Math;
-function software(mesh,pixels,n){
+function software(mesh,pixels,n,studio=false){
  const {vertices:v,indices:idx}=mesh,N=v.length/10;
  const rgba=new Uint8ClampedArray(n*n*4), bytes=new Uint32Array(rgba.buffer);
  const zbuf=new Float32Array(n*n),out=new Float32Array(N*4),scale=n/1254;
  function render(yaw,pitch,roll,lift,lookX,lookY,blink=0,lx=0,ly=0,wink=0){
   zbuf.fill(-9999);bytes.fill(0);
+  const Lx=-.47+.076*lx,Ly=-.51+.043*ly,iz=1/Math.hypot(Lx,Ly,.93);
   let last=-1,cy,sy,cx,sx,cz,sz;
   for(let i=0,j=0;i<v.length;i+=10,j+=4){
    const w=v[i+5];
@@ -21,6 +22,12 @@ function software(mesh,pixels,n){
    out[j+1]=(523+u*sz+h*cz+lift*(w>.8?1:.72))*scale;
    out[j+2]=b*cx-y*sx;
    out[j+3]=v[i+6]*(1+.25*sy*v[i+7]+.27*sx*v[i+8]);
+   if(studio){
+    const X=v[i+7],Y=v[i+8],Z=v[i+9];
+    const nx=X*cy+Z*sy,nz=Z*cy-X*sy,ny=Y*cx+nz*sx;
+    const diff=Math.max(0,iz*((nx*cz-ny*sz)*Lx+(ny*cz+nx*sz)*Ly+(nz*cx-Y*sx)*.93));
+    out[j+3]*=.949+.067*diff;
+   }
   }
   for(let j=0;j<idx.length;j+=3){
    const a=idx[j]*4,b=idx[j+1]*4,c=idx[j+2]*4;
