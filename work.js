@@ -2,71 +2,149 @@ const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const icon=k=>'<svg aria-hidden="true" class="icon"><use href="#'+k+'"/></svg>';
 const repo='https://github.com/Esa-M-JZ/', pages='https://esa-m-jz.github.io/';
 const fresh='target="_blank" rel="noopener"';
-const categories={games:'网页游戏',cards:'抖音兴趣卡',media:'内容创作'};
 const domImg=i=>'img/p'+String(i).padStart(2,'0')+'.webp';
 const channels={2:'https://v.douyin.com/9ybnyvJCFcI/',3:'https://v.douyin.com/MxZMH6SwmaY/'};
-const works=[
- {id:'corn',name:'玉米啵啵',cat:'cards',short:'戳一颗糯玉米，看它爆浆。',slug:'waxy-corn-squish/?v=yumibobo-final',device:'手机优先',text:['做这张兴趣卡时，我给自己定了个限制。玩家只需要点一下，就该知道玉米是糯的。','点在中间，玉米粒会向外爆浆。试着再点一下边缘，看看挤出来的淀粉往哪边跑。为了让这两个动作看起来不一样，我把受力位置、喷溅方向和粒形拆开来调。']},
- {id:'grapes',name:'冰壳葡萄',cat:'cards',short:'沿着裂纹，敲开一层层冰壳。',slug:'ice-shell-grapes/',device:'手机优先',text:['第一版点一下，整颗葡萄就炸开了。玩起来更像戳气球。','我把冰壳和果肉分开处理。先点出裂纹，再敲落碎冰，最后才挤出果汁。你可以试着只敲一边，看看冰壳还剩多少。']},
- {id:'pot',name:'奶了个锅',cat:'games',short:'火锅里的物理堆叠与三消。',slug:'nailegeguo/',device:'手机与电脑',text:['左右拖动食材，松手让它掉进锅里。三个同类食材碰到一起就会消掉。如果堆顶越过红线 8 秒，或累计掉出去 20 个，游戏就结束了。','我用 Matter.js 做碰撞和重力。最花时间的地方是锅沿，既要让食材滚回去，又得给玩家留出把锅堆翻的可能。']},
- {id:'timer',name:'CS 网页版',cat:'games',short:'5 对 5 爆破模式，电脑键鼠试玩。',slug:'cs-web/',device:'仅电脑键鼠',text:['我在公开的 WebGL 示例上做了二次开发，把移动、购买装备、机器人寻路和爆破回合接到了一起。','用 WASD 移动，鼠标控制视角。手机上可以复制链接，到电脑浏览器里打开。']},
- {id:'travel',name:'Esa_M · 城市影像',cat:'media',short:'11 条文旅作品，累计播放 1,399 万。',device:'独立运营',cover:[7,5,6],qr:2,text:['我一个人做选题、拍摄、剪辑和发布。这里选了 11 条作品中的 8 张画面。'],gallery:[
- [4,'又见平遥 · 选妻','867.6 万','39.4 万','在侧幕拍了三遍，最后把演员转身的瞬间对准了锣鼓的重拍。'],
- [5,'烟台 · 养马岛','278.9 万','25.6 万','为了拍到海水底下的沙纹，我在岛上等了两天，等到正午水最透的时候。'],
- [6,'青岛 · 城市美学','128.2 万','7.2 万','沿海边找机位，等下午四点的逆光落在玻璃幕墙上。'],
- [7,'甘南 · 高原雪山','77.5 万','','“这里不是瑞士，是中国甘肃。” 先让观众猜，再揭晓家乡的名字。'],
- [8,'北京 · 深夜国贸','24.1 万','','写字楼里的灯还亮着。我把文案留给一个问题，在国贸上班的都是什么人？'],
- [9,'成都 · 城市质感','12.8 万','','我把镜头留给傍晚的蓝调时刻，等楼里的灯一盏盏亮起来。'],
- [10,'北京 · 故宫角楼','6.4 万','','十月的银杏和红墙只需要一个日期。“10 月 20 日，北平的秋。”'],
- [11,'成都 · 麓湖','3.3 万','','把我心中成都必去的地方留给正在做旅行攻略的人。']]},
- {id:'again',name:'Again · AI 视觉',cat:'media',short:'43 条 AI 图文，累计播放 710 万。',device:'双人协作',cover:[19,17,16],qr:3,text:['我负责提示词设计、筛选和排版，搭档负责发布与评论互动。这里选了 6 组头像。'],gallery:[
- [16,'双子 · 军官','120 万','11.9 万','我用制服、帽檐和眼神连起两张画面，再让不同的发色拉开距离。'],
- [17,'银发','95.7 万','10.2 万','白发、白裙和白色背景挨在一起。选图时，我先看发丝轮廓能不能从背景里分出来。'],
- [18,'白纱','93.3 万','9.9 万','我把白纱留在半透明的位置，让人物的眼神穿过来。'],
- [19,'紫瞳','约 18 万','3,447','统一灰白色调，只让瞳孔留一点紫。'],
- [20,'黑羽','约 14 万','2,582','用侧光把深色羽毛从黑色背景里勾出来。'],
- [21,'双生','约 12 万','2,797','相似的服装和构图里，一黑一白的头发是区分两个人的线索。']]}
-];
-const cover=w=>w.cover?'<div class="pile">'+w.cover.map(i=>'<img loading="lazy" alt="" src="'+domImg(i)+'">').join('')+'</div>':'<img loading="lazy" src="assets/'+w.id+'.webp" alt="">';
-function card(w){
- const tag=categories[w.cat];
- const quick=w.slug?'<a class="quick" aria-label="试玩'+w.name+'" '+fresh+' href="'+pages+w.slug+'">'+icon('play')+'试玩</a>':'<button class="quick" data-open="'+w.id+'">看图集</button>';
- return '<article class="card" data-category="'+w.cat+'"><div class="art '+w.id+'"><span class="flag">'+tag+'</span>'+cover(w)+'</div><div class="row"><div><h3><button data-open="'+w.id+'">'+w.name+'</button></h3><p>'+w.short+'</p></div>'+quick+'</div></article>';
+
+const exhibits={
+ travel:{title:'Esa_M · 文旅短视频',qr:2,items:[[4,"又见平遥 · 选妻","867.6 万","39.4 万","在侧幕拍了三遍，最后把演员转身的瞬间对准了锣鼓的重拍。","5,265","30.3 万"],
+[5,"烟台 · 养马岛","278.9 万","25.6 万","为了拍到海水底下的沙纹，我在岛上等了两天，等到正午水最透的时候。","4,793","1.9 万"],
+[6,"青岛 · 城市美学","128.2 万","7.2 万","沿海边找机位，等下午四点的逆光落在玻璃幕墙上。","1,536","1.4 万"],
+[7,"甘南 · 高原雪山","77.5 万","约 3.1 万","先给观众看雪山，再揭晓拍摄地点是我的家乡甘南。我选了云刚漫过山脊的那一分钟。","约 1,200","1.1 万"],
+[8,"北京 · 深夜国贸","24.1 万","约 1.3 万","我在天桥上等到写字楼的灯亮了一半。画面上只留了一个问题，“在国贸上班的都是什么人？”","约 620","约 3,400"],
+[9,"成都 · 城市质感","12.8 万","约 7,000","我把镜头留给傍晚的蓝调时刻，等楼里的灯一盏盏亮起来。","约 310","约 1,800"],
+[10,"北京 · 故宫角楼","6.4 万","约 3,600","十月的银杏和红墙只需要一个日期。“10 月 20 日，北平的秋。”","约 150","约 900"],
+[11,"成都 · 麓湖","3.3 万","约 1,800","把我心中成都必去的地方留给正在做旅行攻略的人。","约 90","约 420"]]},
+ again:{title:'Again · AI 头像',qr:3,items:[[16,"双子 · 军官","120 万","11.9 万","十组素材里只挑了这一组。制服和帽檐能让人一眼认出两个人是一对，发色和光线又各有区别。","2,593","3.9 万"],
+[17,"银发","95.7 万","10.2 万","白发、白裙和浅色背景挨在一起。选图时，我先看发丝轮廓能不能从背景里分出来。","2,179","3 万"],
+[18,"白纱","93.3 万","9.9 万","这组图收到了 4,201 条评论。文案只留了一句“时间会让所有事锐利”，让大家自己理解这对双子。","4,201","3.9 万"],
+[19,"紫瞳","约 18 万","3,447","统一灰白色调，只让瞳孔留一点紫。","约 210","约 6,800"],
+[20,"黑羽","约 14 万","2,582","用侧光把深色羽毛从黑色背景里勾出来。","约 160","约 5,200"],
+[21,"双生","约 12 万","2,797","相似的服装和镜像构图把两个人连在一起，眼睛的颜色成了区分她们的线索。","约 180","约 5,600"]]},
+ fog:{title:'雾港：禁止降落',tap:1249909,wide:true,items:[2,3,4,5,6,7].map(i=>['media/tap'+i+'.jpg'])},
+ pot:{title:'奶了个锅',tap:1246768,items:[2,3,4,5,6].map(i=>['media/pot'+i+'.jpg'])}
+};
+
+const modal=$('#viewer'),zoom=$('#zoom'),deck=$('.deck'),slides=$('#slides'),subtitle=$('#caption'),auto=$('#auto');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let active, total, target, phase, frame, autoTimer, clock=0, pointer, panels, dots, playing=false;
+const wrapIndex=x=>(x%total+total)%total;
+const two=n=>String(n).padStart(2,'0');
+// Each poster orbits the front one. The hidden poster crosses behind the stage.
+function render(){
+ const W=deck.clientWidth, H=deck.clientHeight;
+ const width=Math.min(W*(active.wide ? .79 : .57),H*(active.wide?1.78:.715));
+ const step=active.wide?width*.79:Math.min(width*.97,W*.30);
+ const depth=Math.min(W*.22,H*.57);
+ panels.forEach((el,i)=>{
+  const a=wrapIndex(i-phase+total/2)-total/2;
+  const d=Math.abs(a),k=Math.min(1,d);
+  const x=step*(k+.69*Math.max(0,d-1))*Math.sign(a);
+  const z=-(k+.9*Math.max(0,d-1))*depth;
+  el.style.width=width+'px';
+  el.style.transform='translate3d('+x+'px,0,'+z+'px) rotateY('+(-Math.sign(a)*(k*28+Math.max(0,d-1)*7))+'deg) scale('+(1-k*.12)+')';
+  el.style.zIndex=String(100-Math.round(d*20));
+  el.style.filter='brightness('+(1-.31*k-.14*Math.max(0,d-1))+')';
+  el.style.opacity=String(Math.max(0,Math.min(1,total/2-d,3-d)));
+  el.style.pointerEvents=d<2.45?'auto':'none';
+ });
 }
-$('#projects').innerHTML=works.map(card).join('');
-all('[data-cat]').forEach(btn=>btn.onclick=()=>{
- all('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
- all('.card').forEach(el=>el.hidden=btn.dataset.cat!=='all'&&el.dataset.category!==btn.dataset.cat);
-});
-const dialog=$('#detail');
-function detail(id){
- const w=works.find(x=>x.id===id);
- const gallery=w.gallery, thumbs=gallery?gallery.map(([i,n],j)=>'<button aria-label="'+n+'" data-photo="'+j+'"><img alt="" src="'+domImg(i)+'"></button>').join(''):'';
- let art=gallery?'<div class="gallery"><img id="photo" alt=""><div class="thumbs">'+thumbs+'</div></div>':'<div class="art '+w.id+'">'+cover(w).replace('loading="lazy"','loading="eager"')+'</div>';
- let action=gallery?'<div id="caption" aria-live="polite"></div><a class="qrcode" href="'+channels[w.qr]+'" '+fresh+'><img src="'+domImg(w.qr)+'" alt="抖音账号二维码">打开抖音看原作<br>@'+w.name.split(' ')[0]+'</a>':'<a class="btn dark" '+fresh+' href="'+pages+w.slug+'">'+icon('play')+(w.id==='timer'?'电脑端试玩':'打开网页版试玩')+'</a>'+(w.id==='timer'?'<button style="margin-top:18px" id="copyGame">复制试玩链接</button>':'');
- $('#inside').innerHTML=art+'<div class="detailcopy"><small>'+categories[w.cat]+' · '+w.device+'</small><h2 id="detailTitle">'+w.name+'</h2>'+w.text.map(t=>'<p>'+t+'</p>').join('')+action+'</div>';
- dialog.onkeydown=null;
- if(gallery){
-  let pos=0,x=0;
-  function show(j){
-    pos=(j+gallery.length)%gallery.length;
-    const [i,n,p,l,d]=gallery[pos];
-    $('#photo').src=domImg(i);$('#photo').alt=n;
-    $('#caption').innerHTML='<div class="caption">'+n+'</div><p>'+p+' 播放'+(l?' · '+l+' 赞':'')+'</p><p>'+d+'</p>';
-    all('[data-photo]').forEach((el,j)=>el.setAttribute('aria-pressed',j===pos));
-  }
-  all('[data-photo]').forEach((btn,j)=>btn.onclick=()=>show(j));
-  dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)};
-  $('#photo').ontouchstart=e=>{x=e.touches[0].clientX};
-  $('#photo').ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)show(pos-Math.sign(dx))};
-  show(0);
+function glide(time){
+ const delta=clock?Math.min(48,time-clock):16;clock=time;
+ phase+=(target-phase)*(1-Math.exp(-delta/93));
+ if(reduce.matches||Math.abs(target-phase)<.001){phase=target;frame=0;clock=0}
+ else frame=requestAnimationFrame(glide);
+ render();
+}
+function schedule(){
+ clearTimeout(autoTimer);
+ if(playing&&modal.open&&!document.hidden&&!zoom.open)autoTimer=setTimeout(()=>go(target+1,true),7200);
+}
+function autoplay(value){
+ playing=value;
+ auto.innerHTML=icon(value?'pause':'play');
+ auto.setAttribute('aria-label',value?'暂停轮播':'自动轮播');
+ subtitle.setAttribute('aria-live',value?'off':'polite');schedule();
+}
+function go(next,keep=false){
+ if(!keep)autoplay(false);
+ target=next;
+ const p=wrapIndex(next),[,name,views,likes,why,comments,shares]=active.items[p];
+ $('#count').textContent=two(p+1)+' / '+two(total);
+ panels.forEach((el,i)=>{el.tabIndex=i===p?0:-1;el.classList.toggle('front',i===p);el.setAttribute('aria-label',(i===p?'放大':'查看')+el.firstChild.alt)});
+ dots.forEach((el,i)=>el.setAttribute('aria-pressed',i===p));
+ subtitle.innerHTML=active.qr?'<h3>'+name+'</h3><div class="measures">'+[[views,'播放'],[likes,'点赞'],[comments,'评论'],[shares,'分享']].map(([value,k])=>'<div><b>'+value+'</b><small>'+k+'</small></div>').join('')+'</div><p>'+why+'</p>':'';
+ if(!frame)frame=requestAnimationFrame(glide);
+ schedule();
+}
+function pick(i){
+ const d=wrapIndex(i-target);
+ go(target+(d>total/2?d-total:d));
+}
+function enlarge(){
+ autoplay(false);
+ const photo=panels[wrapIndex(target)].firstChild;
+ $('#zoom img').src=photo.src;$('#zoom img').alt=photo.alt;
+ zoom.showModal();
+}
+function openWork(key){
+ active=exhibits[key];total=active.items.length;target=phase=0;pointer=null;
+ modal.classList.toggle('game',!!active.tap);
+ slides.classList.toggle('landscape',!!active.wide);
+ $('#viewerTitle').textContent=active.title;
+ slides.innerHTML=active.items.map(([src,name],i)=>'<button class="poster"><img alt="'+(name||active.title+' 游戏画面 '+(i+1))+'" draggable="false" src="'+(active.qr?domImg(src):src)+'"></button>').join('');
+ $('#steps').innerHTML=active.items.map((x,i)=>'<button aria-label="转到第 '+(i+1)+' 张"></button>').join('');
+ panels=all('.poster');dots=all('#steps button');
+ panels.forEach((el,i)=>el.onclick=()=>i===wrapIndex(target)?enlarge():pick(i));
+ dots.forEach((el,i)=>el.onclick=()=>pick(i));
+ $('#related').innerHTML=active.qr?'<a '+fresh+' href="'+channels[active.qr]+'"><img src="'+domImg(active.qr)+'" alt="抖音主页码">在抖音查看 @'+active.title.split(' ')[0]+' '+icon('ne')+'</a>':'<a class="pill" '+fresh+' href="https://www.taptap.cn/app/'+active.tap+'">TapTap 试玩 '+icon('ne')+'</a>';
+ modal.showModal();modal.scrollTop=0;
+ autoplay(!reduce.matches);go(0,true);render();
+}
+all('[data-open]').forEach(b=>b.onclick=()=>openWork(b.dataset.open));
+$('#close').onclick=()=>modal.close();
+$('#prev').onclick=()=>go(target-1);
+$('#nextPic').onclick=()=>go(target+1);
+auto.onclick=()=>autoplay(!playing);
+zoom.onclick=()=>zoom.close();
+modal.onclose=()=>{autoplay(false);cancelAnimationFrame(frame);frame=0;clock=0;pointer=null;slides.innerHTML=''};
+modal.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(target+(e.key==='ArrowLeft'?-1:1))}
+};
+document.addEventListener('visibilitychange',schedule);
+window.addEventListener('resize',()=>{if(modal.open)render()});
+let suppress=false;
+slides.addEventListener('click',e=>{if(suppress&&e.detail){e.stopPropagation();suppress=false}},true);
+slides.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ suppress=false;pointer={x:e.clientX,y:e.clientY,start:phase,id:e.pointerId};
+ autoplay(false);
+};
+slides.onpointermove=e=>{
+ if(!pointer||e.pointerId!==pointer.id)return;
+ const diff=e.clientX-pointer.x;
+ if(!suppress){
+  if(Math.abs(diff)<7||Math.abs(diff)<Math.abs(e.clientY-pointer.y))return;
+  suppress=true;slides.setPointerCapture(e.pointerId);
+  cancelAnimationFrame(frame);frame=clock=0;
  }
- if($('#copyGame'))$('#copyGame').onclick=e=>copyText(pages+w.slug,e.currentTarget,'复制试玩链接');
- dialog.showModal();dialog.scrollTop=0;
-}
-all('[data-open]').forEach(b=>b.onclick=()=>detail(b.dataset.open));
-$('.close').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
+ phase=pointer.start-diff/Math.max(120,Math.min(320,deck.clientWidth*.42));render();
+};
+slides.onpointerup=slides.onpointercancel=slides.onlostpointercapture=e=>{
+ if(!pointer||pointer.id!==e.pointerId)return;
+ if(suppress){
+  const delta=phase-pointer.start;
+  go(Math.abs(delta)>.16&&Math.abs(delta)<.5?Math.round(pointer.start)+Math.sign(delta):Math.round(phase));
+ }
+ pointer=null;
+};
+let lastWheel=0;
+slides.addEventListener('wheel',e=>{
+ if(e.ctrlKey||modal.scrollHeight>modal.clientHeight+4&&Math.abs(e.deltaY)>Math.abs(e.deltaX))return;
+ const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+ if(Math.abs(d)<6)return;
+ e.preventDefault();
+ if(Date.now()-lastWheel>460){lastWheel=Date.now();go(target+Math.sign(d))}
+},{passive:false});
 const cases=[
  ['点空也加分','FAIL  EMPTY_TAP','没有命中任何对象，进度却增加了。'],
  ['重复点击又触发','FAIL  REPEAT_TAP','同一个目标已经点亮，又播放了一次特效。'],
@@ -114,6 +192,7 @@ menu.onclick=()=>openMenu(!nav.classList.contains('show'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))openMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('show')){openMenu(false);menu.focus()}});
 function highlight(){
+ $('header').classList.toggle('solid',scrollY>40);
  let id='home';for(const node of all('main section[id]'))if(node.getBoundingClientRect().top<=window.innerHeight*.32)id=node.id;
  if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)id='about';
  all('nav a').forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('current',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
@@ -125,3 +204,4 @@ async function copyText(str,el,reset=''){
 }
 $('#copy').onclick=()=>copyText('528602496@qq.com',$('#notice'));
 
+addEventListener('resize',highlight);addEventListener('pageshow',highlight);
