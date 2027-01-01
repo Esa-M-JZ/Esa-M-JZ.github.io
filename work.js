@@ -195,6 +195,7 @@ function highlight(){
  $('header').classList.toggle('solid',scrollY>40);
  let id='home';for(const node of all('main section[id]'))if(node.getBoundingClientRect().top<=window.innerHeight*.32)id=node.id;
  if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)id='about';
+ if(scrollY<window.innerHeight*.45 && document.querySelector('.hero').dataset.stop)id=document.querySelector('.hero').dataset.stop;
  all('nav a').forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('current',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
 }
 addEventListener('scroll',highlight,{passive:true});highlight();

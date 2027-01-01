@@ -1,0 +1,261 @@
+/* Collection pages. Keep all tokens local so the opening scene can light independently. */
+:is(#works,#games,#cards,#skills,#about,#contact,#viewer,#zoom) {
+  --klein:#002fa7;
+  --lemon:#d2eeff;
+  --gold:var(--lemon);
+  --ice:#e6f4ff;
+  --ink:#092460;
+  --rule:#143ea526;
+  --muted:#334d7a;
+  --accent:var(--klein);
+  color:var(--ink);
+}
+:is(#games,#about,#contact,#viewer,#zoom) {
+  --accent:var(--lemon);
+  --muted:#e3eeff;
+  --rule:#d0eaff47;
+  color:#fff;
+}
+:is(#works,#games,#cards,#skills,#about,#contact,#viewer,#zoom) ::selection {
+  color:var(--ink);
+  background:var(--lemon);
+}
+:is(#works,#games,#cards,#skills,#about,#contact,#viewer,#zoom) :focus-visible {
+  outline-color:var(--accent);
+}
+:is(#works,#games,#cards,#skills,#about) :is(h2,h3) {
+  color:inherit;
+  font-family:var(--font);
+  font-weight:680;
+  letter-spacing:-.024em;
+  line-height:1.28;
+}
+:is(#works,#games,#cards,#skills,#about) h2 {
+  font-size:clamp(36px,4.25vw,64px);
+  font-weight:760;
+  margin-top:11px;
+}
+:is(#works,#cards,#skills) h2 { color:var(--klein) }
+:is(#works,#games,#cards,#skills) .sectiontitle span, #about .bio .label {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font:660 12px/1.25 var(--font);
+  letter-spacing:.135em;
+  color:var(--klein);
+}
+#games .sectiontitle span,#about .bio .label { color:#e5f4ff }
+:is(#works,#games,#cards,#skills) .sectiontitle span::before,#about .bio .label::before {
+  content:"";
+  display:inline-block;
+  margin:0;
+  width:16px;
+  height:16px;
+  background:var(--klein);
+  clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);
+}
+#games .sectiontitle span::before,#about .bio .label::before { background:var(--lemon) }
+:is(#works,#games,#cards,#skills,#about,#contact) .line { font-weight:600 }
+:is(#works,#games,#cards,#skills) .sectiontitle { margin-bottom:clamp(32px,4vw,62px) }
+:is(#works,#games,#cards,#skills) .sectiontitle p { text-wrap:pretty }
+:is(#works,#games) .label { font-size:13px; font-weight:600; letter-spacing:.065em }
+:is(#games,#about,#contact) .line:hover { color:var(--lemon) }
+
+/* The two accounts are printed on a continuous pale field, with white-edged photographs. */
+#works {
+  background:
+    radial-gradient(ellipse 40% 33% at 26% 34%,#cfe5ffad,transparent),
+    radial-gradient(ellipse 37% 34% at 79% 75%,#d9e5ff,transparent),
+    linear-gradient(#eaf4ff,#fbfdff 15% 86%,#ecf5ff);
+}
+#works .account { border-top-color:var(--rule) }
+#works .fan img {
+  border-radius:clamp(11px,1vw,16px);
+  box-shadow:0 25px 54px -22px #002d9366,0 4px 13px #002d9324,
+             0 0 0 clamp(3px,.37vw,6px) #fff,0 0 0 clamp(4px,.44vw,7px) #b8d4ff77;
+}
+#works .case .label { color:#325b9b }
+#works .case h3 {
+  color:var(--klein);
+  font-size:clamp(37px,3.85vw,61px);
+  font-weight:710;
+  letter-spacing:-.048em;
+}
+#works .case h3 button:is(:hover,:focus-visible) { color:#1356f5 }
+#works .case h3 .icon { width:.46em; height:.46em; stroke-width:1.7 }
+#works .case .results { color:var(--muted); margin-block:20px }
+#works .case .results span { gap:6px }
+#works .case .results b {
+  color:var(--klein);
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.036em;
+}
+#works .case .line { color:var(--klein); border-color:#002fa75c }
+#works .case .line:is(:hover,:focus-visible) { color:#1052e9; border-color:currentColor }
+
+/* Screen and artwork remain full colour on a cobalt background. */
+#games {
+  background:
+    radial-gradient(ellipse 57% 74% at 25% 31%,#296aff62,transparent),
+    radial-gradient(ellipse 48% 54% at 95% 56%,#0058ea59,transparent),
+    var(--klein);
+}
+#games .label { color:#d0e9ff }
+#games .duo article { display:flex; flex-direction:column; align-items:flex-start }
+#games .gameart {
+  flex:none;
+  border-radius:clamp(15px,1.55vw,24px);
+  box-shadow:0 17px 38px -13px #00176688,0 0 0 1px #f1f9ff99,0 0 0 5px #d1f1ff20;
+}
+#games .gameart span { --lens-cta:rgb(0 32 112 / .77) }
+#games .actions { margin-top:auto; padding-top:26px }
+#games .pill, #viewer #related .pill {
+  --lens-cta:#edf7ff;
+  background-color:var(--lens-cta);
+  color:var(--klein);
+  font-weight:670;
+  text-shadow:none;
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px #7db7ff70,0 5px 14px -5px #00166877;
+}
+#games .pill:is(:hover,:focus-visible), #viewer #related .pill:is(:hover,:focus-visible) {
+  --lens-cta:var(--lemon);
+  color:var(--ink);
+  background-color:var(--lemon);
+  box-shadow:0 6px 16px -8px #061c65ad,inset 0 2px 2px #fff9;
+}
+
+/* Frosted packaging. The existing pointer and tilt variables are left live. */
+#cards {
+  background:
+    radial-gradient(ellipse 30% 44% at 20% 60%,#b9e0ffcc,transparent),
+    radial-gradient(ellipse 35% 47% at 79% 60%,#c1ceffcc,transparent),
+    linear-gradient(#f7fbff,#e3f1ff);
+}
+#cards .toy {
+  color:var(--ink);
+  --lens-text:#fff;
+  background:
+    radial-gradient(ellipse var(--lens-rx) var(--lens-ry) at var(--lens-cx) var(--lens-cy),
+        rgba(var(--lens-color),.70),transparent 94%),
+    radial-gradient(ellipse 65% 66% at 9% 110%,rgba(var(--lens-glow),.28),transparent),
+    linear-gradient(123deg,#fbfeff84,#fcfdffb0 67%,#d9eeffb8);
+  box-shadow:
+    0 30px 40px -28px #184cbb5c,0 6px 18px -10px #002fa722,0 0 0 1px #377cee24,
+    inset 1px 2px 2px #fff,inset -2px -3px 3px #9cc8ff8a,inset 0 -1px 8px #fbfdffb0;
+}
+#cards .corn { --lens-color:255,239,123; --lens-glow:255,197,43 }
+#cards .grapes { --lens-color:189,197,255; --lens-glow:78,120,255 }
+#cards .toy::before {
+  background:
+    radial-gradient(ellipse 42% 58% at var(--lens-u) var(--lens-v),rgba(255,255,255,calc(.22 + var(--lens-power)*.48)),transparent 96%),
+    radial-gradient(ellipse 80% 40% at 28% -27%,transparent 70%,#fff5 90%,transparent 94%),
+    radial-gradient(ellipse 88% 29% at 64% 125%,transparent 63%,#fff5 92%,transparent 96%);
+}
+#cards .toy h3 { color:var(--klein); text-shadow:none }
+#cards .toy p { color:#273f6d }
+#cards .toy .line {
+  --lens-cta:var(--klein);
+  color:#fff;
+  font-weight:600;
+  box-shadow:inset 0 1px 2px #ffeefe96,inset 0 -2px 3px #76baff80,0 6px 14px -6px #0032a963;
+}
+#cards .toy .line:is(:hover,:focus-visible) {
+  --lens-cta:#0440d7;
+  color:#fff;
+  box-shadow:0 6px 16px -6px #0035ce85,inset 0 1px 2px #fff7;
+}
+#cards .fruit img {
+  filter:drop-shadow(0 16px 9px #10388135) drop-shadow(0 1px 3px #243a6121) saturate(1.08);
+}
+
+/* Open source bench. A single blue pane holds the active experiment. */
+#skills {
+  background:linear-gradient(#e3f1ff,#f9fcff 90%);
+}
+#skills .wrap { border-top-color:#0e49ad27 }
+#skills .tools button { color:var(--ink); border-color:var(--rule) }
+#skills .tools button strong { font-weight:610; letter-spacing:-.035em }
+#skills .tools button span { color:var(--muted) }
+#skills .tools button:is([aria-pressed=true],:hover,:focus-visible) { color:var(--klein) }
+#skills .tools button::before {
+  background:linear-gradient(100deg,#337fff22,#61a3ff12 70%,transparent);
+  box-shadow:inset 3px 0 var(--klein);
+  border-radius:3px 0 0 3px;
+}
+#skills .terminal {
+  --muted:#f2f8ff;
+  --lens-color:120,207,255;
+  --lens-glow:8,117,248;
+  --lens-alpha:.28;
+  --accent:var(--lemon);
+  background-color:var(--klein);
+  box-shadow:0 24px 44px -22px #0032a974,inset 1px 2px 3px #acd8ff70,inset 0 -2px 4px #699bff38;
+}
+#skills .terminal .termhd { color:#e5f7ff }
+#skills .terminal .termhd i { background:var(--lemon); box-shadow:0 0 13px #fff66980 }
+#skills .terminal :is(input,select) {
+  color:#fff;
+  border-color:#9fcdff96;
+  background-color:#001c767d;
+  box-shadow:inset 1px 2px 4px #0014564d,0 1px 1px #e2f0ff26;
+}
+#skills .terminal option { background:#00278c }
+#skills .terminal .run {
+  --lens-cta:#edf7ff;
+  color:var(--klein);
+  text-shadow:none;
+  font-weight:665;
+}
+#skills .terminal .run:is(:hover,:focus-visible):enabled { --lens-cta:var(--lemon); color:var(--ink) }
+#skills .terminal .result { color:#fffbaf }
+#skills .terminal small { color:#d5eaff }
+#skills .terminal .barline div { background:linear-gradient(90deg,#86d7ff,#fffdf7,var(--lemon)) }
+
+/* Signature, contact and immersive viewer. */
+#about {
+  background:radial-gradient(ellipse 64% 135% at 5% 0%,#2263e6aa,transparent 73%),var(--klein);
+}
+#about p { color:#e9f2ff }
+#about h3 { line-height:1.48 }
+#contact { background:var(--klein) }
+#contact .label { font-size:14px; letter-spacing:.05em; color:#deefff }
+#contact .address { font-weight:550 }
+#contact .bottom,#contact #copy { color:#e0efff }
+#contact #copy:hover { color:var(--lemon) }
+#viewer, #zoom, #viewer::backdrop, #zoom::backdrop { background:#00267f }
+#viewer .cinema {
+  background:radial-gradient(ellipse at 50% 31%,#2769e9,#063bb5 45%,var(--klein) 75%);
+}
+#viewer .viewerTop { background:linear-gradient(#002b98,#002fa7aa 60%,transparent) }
+#viewer #count { color:var(--lemon) }
+#viewer :is(#close,#prev,#nextPic), #zoom #back {
+  background:#002782a8;
+  border-color:#c6edff8f;
+  box-shadow:inset 0 1px 1px #f1faff59,0 4px 10px #00247d3d;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+#viewer :is(#close,#prev,#nextPic):hover, #zoom #back:hover { background:#fff; color:var(--klein) }
+#viewer .poster img { border-radius:10px; box-shadow:0 15px 32px -8px #00155082,0 0 0 1px #c4ddff77 }
+#viewer .measures b { color:#fff; font-weight:640 }
+#viewer .measures small { color:#d7eaff }
+#viewer #caption p { color:#f0f6ff }
+#viewer #related a:not(.pill):hover { color:var(--lemon) }
+@media(max-width:680px) {
+  :is(#works,#games,#cards,#skills,#about) h2 { font-size:clamp(30px,8.8vw,40px); margin-top:7px }
+  :is(#works,#games,#cards,#skills) .sectiontitle span, #about .bio .label { font-size:11px; gap:8px }
+  :is(#works,#games) .label { font-size:12px }
+  #games .actions { padding-top:21px; gap:18px }
+  #works .case .results { margin-block:17px }
+  #cards .toy h3 { font-size:clamp(21px,5.9vw,28px) }
+  #skills .tools button strong { font-size:clamp(18px,5.2vw,21px) }
+  #contact .address { font-size:clamp(18px,5.6vw,28px) }
+}
+@media(max-width:380px) {
+  #games .actions { font-size:13px; gap:14px }
+  #games .pill { font-size:13px; padding-inline:13px }
+  #skills .terminal { padding:20px 17px }
+  #skills .terminal .run { padding-inline:14px }
+  #skills .terminal .linkrow { gap:14px; flex-wrap:wrap }
+}

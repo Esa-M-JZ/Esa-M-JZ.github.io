@@ -1,5 +1,5 @@
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Han;src:url(fonts/zh.woff2?v=4.1) format('woff2');font-weight:350 900;font-display:swap}
+@font-face{font-family:Han;src:url(fonts/zh.woff2?v=5.2) format('woff2');font-weight:350 900;font-display:swap}
 @font-face{font-family:Song;src:url(fonts/song.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--nav:clamp(56px,9svh,82px);--ink:#101822;--ivory:#f8f6f1;--muted:#525961;--rule:#d8d6d0;--gold:#f7dfb4;--accent:#88592b;--serif:Song,"Songti SC",STSong,serif;--font:Inter,Han,"PingFang SC","Microsoft YaHei",sans-serif;font:16px/1.6 var(--font);color:var(--ink);background:var(--ink);scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}

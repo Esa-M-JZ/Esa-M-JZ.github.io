@@ -1,57 +1,52 @@
-/* MJZ — anatomical sections and bind pose, in studio atlas units.
-   Each loft has a front, temples and a back. The neck has its own skin weights.
-   Head, pinnae and jacket share coordinates but have separate topology. */
+/* MJZ · sculpted vinyl bust. Cross sections store (height, left, right, front, side). */
 (function(root){
 'use strict';
 const {min,max,abs,sin,cos,sqrt,exp,PI}=Math;
 const clamp=(x,a=0,b=1)=>min(b,max(a,x));
 const S=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const bell=(a,b)=>exp(-a*a-b*b);
+
+
 const skull=[
- [0,565,667,20,-32],[18,541,692,86,-29],[45,490,739,135,-26],[80,409,817,178,-25],
- [128,380,867,222,-22],[166,339,902,249,-20],[220,318,930,270,-18],
- [276,307,935,275,-12],[311,304,928,264,-11],[355,347,895,241,-9],
- [388,364,878,225,0],[405,385,867,221,4],[420,433,841,217,9],
- [438,453,824,213,11],[470,463,816,214,11],[506,476,802,217,16],
- [547,482,796,216,19],[576,488,789,215,22],[596,495,781,209,29],
- [610,503,773,208,45],[630,521,754,210,62],[650,543,733,209,85],
- [670,566,708,206,103],[686,589,686,200,128],[695,608,666,190,147],
- [699,623,654,179,156],[700,639,640,165,163]
+ [0,460,504,55,-15],[14,418,516,79,-19],[35,396,498,121,-18],[43,390,737,138,-18],
+ [49,386,760,149,-17],[80,374,767,179,-16],[98,371,802,211,-14],
+ [124,375,858,245,-14],[142,347,887,267,-10],[166,309,909,279,-8],[195,285,975,295,-6],
+ [221,273,977,309,-2],[238,282,959,318,0],[278,238,986,330,0],[325,217,1007,337,-1],
+ [353,214,1003,342,0],[362,247,977,343,0],[391,234,998,348,5],[413,232,1008,353,8],
+ [432,233,979,353,12],[460,243,977,353,15],[467,267,975,349,15],[495,277,968,343,19],
+ [507,278,946,339,20],[532,316,918,339,23],[562,351,893,346,26],[581,375,870,356,33],
+ [605,377,867,351,41],[640,381,863,338,53],[676,394,854,319,72],[700,409,838,306,92],
+ [724,436,801,290,126],[743,481,762,266,150],[758,554,692,236,187],[764,604,648,218,204]
 ];
-const trunk=[
- [565,544,720,74,-13],[590,514,752,95,-8],[620,501,771,119,-5],[660,496,775,128,0],
- [680,471,784,134,1],[700,438,825,141,4],[738,408,856,148,6],[772,389,869,152,8],
- [802,332,921,158,8],[845,238,1022,181,3],[895,146,1104,207,0],
- [950,102,1159,226,-4],[1020,66,1193,233,-6],[1120,25,1226,246,-7],[1204,8,1245,248,-10],[1254,7,1246,253,-12]
+const hood=[
+ [643,426,805,49,-46],[680,368,868,76,-36],[716,330,888,88,-28],[760,303,921,114,-14],
+ [800,289,932,118,-11],[841,311,914,149,-10],[882,273,935,174,-10],[928,242,961,182,-8],
+ [984,228,995,195,-5],[1022,200,1021,210,-2],[1080,168,1049,231,-2],[1157,145,1066,240,-3],
+ [1187,147,1064,248,-3],[1223,170,1046,253,-5],[1254,176,1018,256,-7]
 ];
+const ears=[[499,303,360,139,64],[512,280,367,167,79],[538,259,380,176,88],[570,247,399,191,95],[606,249,409,196,108],[644,268,414,183,113],[672,299,407,166,115],[687,331,382,157,126],[695,342,366,152,142]];
 function interp(rows,idx,t,k){
  const a=rows[max(idx-1,0)],b=rows[idx],c=rows[idx+1],d=rows[min(rows.length-1,idx+2)];
  const y=c[0]-b[0],m=(c[k]-a[k])*y/(c[0]-a[0]),n=(d[k]-b[k])*y/(d[0]-b[0]);
  return b[k]+t*(m+t*(3*(c[k]-b[k])-2*m-n+t*(2*(b[k]-c[k])+m+n)));
 }
-function anatomy(x,y){
- const dx=x-642, q=abs(dx), u=x-636;
- // Brow ridge, eye sockets, globes, cheekbones, bridge, tip and alae.
- return 16*bell((q-83)/61,(y-380-.11*(82-q))/20)
-       -21*bell((q-82)/56,(y-420)/35)+12*bell((q-79)/31,(y-422)/24)
-       +13*bell((q-113)/45,(y-494)/48)
-       +36*bell(dx/26,(y-475)/64)+40*bell(dx/30,(y-510)/23)
-       +21*bell((q-29)/14,(y-521)/14)-8*bell(dx/32,(y-537)/7)
-       +11*bell(dx/67,(y-576)/36)+9*bell(dx/54,(y-579)/8)
-       +12*bell(dx/46,(y-595)/10)-5*bell(dx/35,(y-618)/12)
-       +13*bell(dx/60,(y-656)/28)
-       +18*bell((u+110)/59,(y-190)/98)+27*bell((u-100)/86,(y-205)/88)
-       +28*bell((u-40+.12*(y-275))/27,(y-324)/60)
-       +18*bell((u+119)/34,(y-299)/56)+12*bell((u+10)/18,(y-312)/50)
-       +17*bell((u-136)/74,(y-321+.19*u)/44);
+
+function sculpture(x,y) {
+ const d=x-627,q=abs(d);
+ return 22*bell((q-126)/80,(y-464-.21*(125-q))/26)
+ -29*bell((q-131)/78,(y-530)/54)+35*bell((q-132)/51,(y-533)/43)
+ +27*bell((q-155)/67,(y-612)/53)+24*bell(d/27,(y-565)/45)
+ +28*bell(d/25,(y-579)/17)-6*bell(d/19,(y-596)/7)
+ +11*bell((d-20)/50,(y-653)/14)+11*bell((d-20)/31,(y-667)/8)
+ +9*bell(d/71,(y-734)/34)+19*bell((d+37-.25*(y-330))/21,(y-372)/81)
+ +26*bell((d+168+.23*(y-205))/51,(y-263)/152)
+ +29*bell((d-137-.55*(y-280))/72,(y-265)/128)
+ +30*bell((d-12-.63*(y-130))/97,(y-121)/52)
+ +23*bell((q-205)/48,(y-387-.24*d)/80);
 }
 function makeModel(light=false){
  const v=[],tri=[];
- function add(x,y,z,u,vv,joint,tint=1){
-   // Align the youthful hair volume to the lower, side-parted fringe.
-   const py=y+max(0,290-y)*.132;
-   v.push(x,py,z,u,vv,joint,tint,0,0,0);
- }
+ function add(x,y,z,u,vv,joint,tint=1){v.push(x,y,z,u,vv,joint,tint,0,0,0)}
  function grid(n,m,fn){
   let first=v.length/10;
   for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
@@ -62,65 +57,62 @@ function makeModel(light=false){
    }
   }
  }
- function loft(rows,head){
-  const n=head?(light?76:158):(light?38:82),m=head?(light?77:157):(light?32:52);
+
+ function loft(rows,part,right=false){
+  const head=part==='skull',body=part==='hood',ear=part==='ear';
+  const [n,m]=head?(light?[82,75]:[147,133]):body?(light?[47,39]:[86,67]):(light?[28,26]:[44,43]);
   grid(n,m,(s,t)=>{
    const y=rows[0][0]+t*(rows.at(-1)[0]-rows[0][0]);
    let i=0;while(i+2<rows.length&&rows[i+1][0]<y)i++;
    const r=(y-rows[i][0])/(rows[i+1][0]-rows[i][0]);
-   const [l,h,f,a]=[1,2,3,4].map(k=>interp(rows,i,r,k));
-   // Back surfaces use a reduced angular sampling budget.
-   const theta=s<.14?-PI+(s/.14)*PI/2:s>.86?PI/2+(s-.86)/.14*PI/2:(s-.5)/.72*PI;
+   let [l,h,f,a]=[1,2,3,4].map(k=>interp(rows,i,r,k));
+   if(right){const k=1244;[l,h]=[k-h,k-l]}
+   const theta=s<.13?-PI+(s/.13)*PI/2:s>.87?PI/2+(s-.87)/.13*PI/2:(s-.5)/.74*PI;
    const c=cos(theta),u=sin(theta),R=(h-l)*.5,mid=(l+h)*.5;
-   let x=mid+R*u, z,tx=x,ty=y,tint=1;
-   const back=c<0;
-   if(back){
-    z=a+c*(head?min(227,R*1.17):min(190,R*.79));
-    tx=mid+Math.sign(u)*R*.987;
-    tint=.96-.61*abs(c);
+   let x=mid+R*u,z,tx=x,ty=y,tint=1;
+   if(c<0){
+    z=a+c*min(head?152:body?82:65,R*.59)*S(0,150,y);
+    tx=head&&y<528?x:mid+Math.sign(u)*R*.993;
+    tint=.87-.35*abs(c);
    }else if(head){
-    const flat=1-.23*S(290,415,y)*(1-S(607,696,y));
-    z=a+(f-a)*Math.pow(c,flat)+anatomy(x,y)*S(700,693,y)*S(0,.35,c);
+    const flat=1-.18*S(265,467,y)*(1-S(680,770,y));
+    z=a+(f-a)*Math.pow(c,flat)+sculpture(x,y)*S(772,763,y)*S(0,.43,c);
+   }else if(body){
+    const q=abs(x-619);
+    z=a+(f-a)*Math.pow(c,.67)+30*bell((q-166)/96,(y-857)/65)+14*bell((q-342)/52,(y-1075)/133)+69*bell((x-653)/132,(y-1145)/100)+18*bell((x-505-.6*(y-980))/38,(y-980)/125);
    }else{
-    z=a+(f-a)*Math.pow(c,.79)+18*bell((abs(x-632)-152)/60,(y-823)/92);
+    z=a+(f-a)*Math.pow(c,.71);
+    if(ear)z+=16*bell((abs(u)-.61)/.19,(y-607)/37);
+    const earU=right?1244-x:x;
+    z+=32*bell((earU-345)/23,(y-593)/27)+26*bell((earU-349-.16*(y-633))/13,(y-651)/35);
    }
-   if(!head){
-    const q=abs(tx-639);
-    const lowest=716-.0045*q*q;
-    if(y<lowest)ty=lowest+(lowest-y)*.09;
-    if(y<718&&q>128){tx=clamp(tx,501,771);ty=max(y,645);}
-    if(y>=670 && y<720 && (x<497||x>775)){tx=x;ty=y}
-    if(y<735)tint*=.69+.31*S(620,735,y);
+   if(head){
+    const q=abs(tx-629);
+    if(y>502&&y<687){
+     const q=S(502,552,y);tx+=(clamp(tx,350+.21*(y-506),895-.24*(y-506))-tx)*q;
+    }
    }
-   // Ears attach behind the cheeks. Don't project either ear onto the jaw.
-   if(head&&y>407&&y<548&&abs(tx-638)>145){
-    const blend=S(407,450,y);
-    tx=tx+(clamp(tx,453,826)-tx)*blend;
+   if(body){
+    const q=abs(tx-628),seam=771-.00096*q*q;
+    if(y<seam){
+      ty=seam+7+(seam-y)*.048;
+      tint*=.65+.35*S(seam-64,seam,y);
+    }
    }
-   if(head&&y>473&&abs(tx-638)>116){
-    const fall=S(473,547,y)*(1-S(569,628,y));
-    tx-=(tx<638?-1:1)*fall*8*S(.63,.98,abs(u));
-   }
-   const weight=head?1:.115+.17*(1-S(590,833,y));
-   add(x,head?y:y-38*S(580,817,y)*(1-S(890,1254,y)),z,tx,ty,weight,tint);
+
+   if(head&&y<183)z=z*(.31+.69*S(10,183,y));
+
+   if(head&&y>490&&y<683&&c>.02&&c<.53)z+=28*S(0,.28,c)*(1-S(.28,.53,c));
+
+   const weight=body?.18+.10*(1-S(689,953,y)):1;
+   add(x,y,z,tx,ty,weight,tint);
   });
  }
- loft(trunk,false);
- // Inner ear folds and outer helix. Local axis slopes away from the cheek.
- const ear=[[385,416,468],[410,399,482],[449,395,492],[490,411,498],[530,433,502],[550,451,501],[559,475,488]];
- for(let side of [-1,1]){
-  const N=light?16:38;
-  grid(N,N,(s,t)=>{
-   const y=395+t*154;
-   let k=0;while(k+2<ear.length&&ear[k+1][0]<y)k++;
-   const p=(y-ear[k][0])/(ear[k+1][0]-ear[k][0]);
-   const q=interp(ear,k,p,1)*(1-s)+interp(ear,k,p,2)*s;
-   let x=side<0?q:1271-q;
-   let z=11+47*s+17*bell((s-.25)/.21,(t-.43)/.46)-14*bell((s-.58)/.22,(t-.48)/.22);
-   add(x,y,z,x,y,1);
-  });
+ loft(hood,'hood');
+ for(let right of [false,true]){
+  loft(ears,'ear',right);
  }
- loft(skull,true);
+ loft(skull,'skull');
  // Area-weighted normals, computed once in the bind pose.
  for(let i=0;i<tri.length;i+=3){
   const a=tri[i]*10,b=tri[i+1]*10,c=tri[i+2]*10;

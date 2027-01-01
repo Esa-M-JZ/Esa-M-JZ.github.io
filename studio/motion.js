@@ -26,12 +26,12 @@
       .from('.identity h1 span',{opacity:.01,y:21,rotateX:-30,stagger:.095,clearProps:'transform,opacity'},.06)
       .from('.role',{autoAlpha:0,y:12,clearProps:'all'},.26)
       .from('.figures > *',{opacity:0,y:15,stagger:.08,clearProps:'transform,opacity'},.36)
-      .from('.satellites .orb',{scale:.45,opacity:0,duration:.96,ease:'back.out(1.45)',stagger:.08,clearProps:'transform,opacity'},.18);
+      .from('.pins .pin img',{scale:.45,opacity:0,duration:.96,ease:'back.out(1.45)',stagger:.08,clearProps:'transform,opacity'},.18);
    }
    const scroll=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.42},defaults:{ease:'none'}});
    scroll.to('.sky',{yPercent:21,scale:1.13},0)
     .to('.avatarScene',{yPercent:10,scale:1.085},0)
-    .to('.satellites',{yPercent:-13,opacity:0,scale:1.16},0)
+    .to('.pins',{opacity:0},0)
     .to('.identity',{yPercent:-22,opacity:.15},0)
     .to('.figures',{yPercent:-33,opacity:.26},0);
    const reveal=(target,opts={})=>{
