@@ -1,0 +1,239 @@
+/* The shadow, inner bevel and thin specular edge stay separate from the artwork. */
+#cards .duo { perspective:1450px }
+#cards .toy, #skills .terminal {
+  --lens-color:133,200,255;
+  --lens-glow:57,116,206;
+  --lens-text:#e5f4ff;
+  --lens-alpha:.22;
+  --lens-u:18%;
+  --lens-v:5%;
+  --lens-power:0;
+  --lens-dir:0deg;
+  --lens-cx:22%;
+  --lens-cy:47%;
+  --lens-rx:43%;
+  --lens-ry:80%;
+  border-radius:clamp(21px,2.3vw,34px);
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse var(--lens-rx) var(--lens-ry) at var(--lens-cx) var(--lens-cy),
+                    rgba(var(--lens-color),var(--lens-alpha)),transparent 82%),
+    radial-gradient(ellipse 88% 140% at 12% 125%,rgba(var(--lens-glow),.28),transparent 72%),
+    linear-gradient(134deg,#eaf7ff22 0%,#e9f5ff08 33%,#07112719 65%,#cedeff15 100%),
+    #11203970;
+  box-shadow:
+    0 21px 44px -24px #010514c2,0 5px 14px -7px #01051475,
+    inset 0 1px 1px #fff6,inset 1px 0 2px #c4deff36,
+    inset 0 -2px 3px #b0dcff28,inset 0 0 18px #b8dfff15;
+  -webkit-backdrop-filter:blur(18px) saturate(148%);
+  backdrop-filter:blur(18px) saturate(148%);
+  color:#fff;
+}
+#cards .corn {
+  --lens-color:255,210,124;
+  --lens-glow:208,120,50;
+  --lens-text:#ffe5ae;
+  --lens-alpha:.38;
+}
+#cards .grapes {
+  --lens-color:201,182,255;
+  --lens-glow:88,81,206;
+  --lens-text:#e5d9ff;
+  --lens-alpha:.42;
+}
+#cards .toy { rotate:var(--lens-turn,1 0 0 0deg); perspective:910px }
+#cards .toy::before, #skills .terminal::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    radial-gradient(ellipse 37% 54% at var(--lens-u) var(--lens-v),
+      rgba(235,248,255,calc(.045 + var(--lens-power)*.10)),transparent 98%),
+    radial-gradient(ellipse 80% 35% at 28% -28%,transparent 77%,#fff1 92%,transparent 97%),
+    radial-gradient(ellipse 95% 42% at 77% 136%,transparent 60%,rgba(var(--lens-color),.055) 87%,transparent 94%);
+  box-shadow:inset 0 0 4px #f2faff25,inset 0 -4px 9px #d2e4ff0c;
+}
+/* A transparent masked ring catches the moving glint without washing out text. */
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+  #cards .toy::after, #skills .terminal::after, #cards .toy .line::after,
+  #games .gameart span::after, #games .pill::after, #skills .run::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    padding:1.3px;
+    pointer-events:none;
+    border-radius:inherit;
+    background:
+      radial-gradient(ellipse 44% 60% at var(--lens-u,15%) var(--lens-v,10%),#ffffffcf,transparent 90%),
+      conic-gradient(from var(--lens-dir,0deg),#e6faff3a 0%,#ecf4ffaf 13%,#9ac7ff1b 22%,
+        #cbe8ff2b 30%,#e8f4ffb0 40%,#bed9ff33 46%,#c6d7ed29 54%,#badaff86 63%,
+        #cee7ff32 72%,#b0def844 82%,#fff9 90%,#e6faff3a 100%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+  }
+}
+#cards .toy > div { position:relative; z-index:1 }
+#cards .toy h3 { color:#fffcf6; text-shadow:0 2px 20px #08132066 }
+#cards .toy p { color:#e1e8f2 }
+#cards .fruit {
+  width:100%;
+  position:relative;
+  display:block;
+  min-width:0;
+  isolation:isolate;
+  aspect-ratio:1;
+  transform:translate3d(var(--lens-dx,0px),var(--lens-dy,0px),10px);
+}
+#cards .fruit img {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  scale:1.13;
+  filter:drop-shadow(0 16px 12px #04091556) drop-shadow(0 1px 4px rgba(var(--lens-color),.18));
+  transition:transform .58s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1);
+  transform:rotate(-1deg);
+}
+#cards .grapes .fruit img { scale:1.04 }
+#cards .toy:is(:hover,:focus-within) .fruit img { transform:rotate(-6deg) scale(1.055) }
+#cards .grapes:is(:hover,:focus-within) .fruit img { transform:rotate(5deg) scale(1.055) }
+#cards .toy .fruit:active img { transform:scale(.93); transition-duration:.12s }
+/* Suspended droplets. One catches the key light, one sits behind the silhouette. */
+#cards .fruit::before, #cards .fruit::after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  width:10.5%;
+  aspect-ratio:1;
+  pointer-events:none;
+  box-shadow:inset .6px 1px 1px #ffffffe6,inset -1px -1px 2px rgba(var(--lens-color),.75),
+             1px 7px 8px -4px #0b102688;
+  background:
+    radial-gradient(ellipse 15% 11% at 28% 23%,#fff 20%,#fff9 72%,transparent 100%),
+    radial-gradient(ellipse 48% 36% at 62% 105%,rgba(var(--lens-color),.98),transparent 90%),
+    radial-gradient(circle at 54% 51%,#fff1 29%,#18284435 52%,#d0ebff98 70%,#ffffffba);
+}
+#cards .fruit::before { left:10%; top:18% }
+#cards .fruit::after { right:10%; bottom:17%; width:6%; z-index:2 }
+#cards .grapes .fruit::before { left:77%; top:9%; width:8% }
+#cards .grapes .fruit::after { right:20%; bottom:12%; width:12% }
+
+/* Small convex controls use the same rim at a shallower depth. */
+#games .pill, #games .gameart span, #cards .toy .line, #skills .run {
+  --lens-cta:rgb(47 86 140 / .40);
+  position:relative;
+  border:0;
+  color:#fff;
+  border-radius:100px;
+  background:
+    radial-gradient(ellipse 83% 63% at var(--lens-u,17%) 0%,#ffffff40,transparent 90%),
+    linear-gradient(150deg,#eefaff29,#95aff513 60%,#f2faff0f),
+    var(--lens-cta);
+  text-shadow:0 1px 4px #04102273;
+  box-shadow:inset 0 1px 1px #fffa,inset 0 -1px 2px #bedfff61,
+             inset 0 0 7px #bde4ff1c,0 5px 10px -4px #03071763;
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  backdrop-filter:blur(12px) saturate(160%);
+  transition:box-shadow .3s,transform .35s,color .25s;
+}
+#games .gameart span {
+  --lens-cta:rgb(3 13 29 / .63);
+  position:absolute;
+  color:#fff;
+}
+#games .pill { --lens-cta:rgb(73 119 180 / .40) }
+#cards .toy .line {
+  --lens-cta:rgba(var(--lens-color),.11);
+  color:var(--lens-text);
+  font-weight:520;
+  margin-top:20px;
+  padding:10px 18px;
+}
+#skills .terminal .run { --lens-cta:rgb(77 128 201 / .48);border-radius:13px }
+#games .pill .icon,#cards .toy .line .icon { transition:transform .36s cubic-bezier(.22,1,.36,1) }
+#games .pill:is(:hover,:focus-visible),#games .gameart:is(:hover,:focus-visible) span,
+#cards .toy .line:is(:hover,:focus-visible),#skills .run:is(:hover,:focus-visible):enabled {
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 1px #fffc,inset 0 -1px 3px #bde4ff88,
+             inset 0 0 16px #bde4ff4b,0 5px 20px -6px rgba(var(--lens-color,133,200,255),.38);
+}
+#games .pill:hover .icon,#cards .toy .line:hover .icon { transform:translate(2px,-2px) }
+#games .pill:active,#cards .toy .line:active,#skills .run:active:enabled { transform:scale(.96) }
+
+#skills .terminal {
+  --lens-alpha:.13;
+  --lens-cx:85%;
+  --lens-cy:0%;
+  --lens-ry:62%;
+  --lens-rx:83%;
+  --muted:#d7e3f5;
+  background-color:#0d1a31ad;
+}
+#skills .terminal .termhd { color:#ceedff }
+#skills .terminal .termhd i { background:#abe2ff; box-shadow:0 0 10px #8fd1ff,0 0 20px #79c8ff88 }
+#skills .terminal :is(input,select) {
+  background-color:#0712258c;
+  box-shadow:inset 0 1px 4px #020c1fa6,0 1px 1px #e2f0ff26;
+  border-color:#cfdeff35;
+  border-radius:13px;
+  transition:border-color .2s,box-shadow .2s;
+}
+#skills .terminal :is(input,select):focus {
+  border-color:#bce8ffbb;
+  box-shadow:inset 0 0 10px #12377759,0 0 14px #62acff3d;
+}
+#skills .terminal small { color:#bbcce0 }
+#skills .terminal .barline div { background:linear-gradient(90deg,#95c5ff,#d9edff,#fff0c0) }
+#skills .tools button { color:#e8f0fa; border-color:#cce4ff29 }
+#skills .tools button span { color:#b5c6de; display:inline-block }
+#skills .tools button strong, #skills .tools button span { transition:transform .42s cubic-bezier(.22,1,.36,1) }
+#skills .tools button::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:4px 0;
+  background:linear-gradient(100deg,#addcff24,#a1c7ff08 76%,transparent);
+  border-radius:14px 0 0 14px;
+  opacity:0;
+  transform:scaleX(.72);
+  transform-origin:left;
+  transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1);
+}
+#skills .tools button:is([aria-pressed=true],:hover,:focus-visible) { color:var(--gold,#f2dfb7) }
+#skills .tools button:is([aria-pressed=true],:hover,:focus-visible)::before { opacity:1; transform:none }
+#skills .tools button:is([aria-pressed=true],:hover,:focus-visible) :is(strong,span) { transform:translateX(13px) }
+
+@keyframes mjz-suspend { from { translate:0 2%; rotate:-1deg } to { translate:0 -3%; rotate:2deg } }
+@keyframes mjz-bead { from { transform:translateY(-30%) } to { transform:translateY(33%) } }
+@keyframes mjz-status { from { opacity:.65 } to { opacity:1 } }
+@keyframes mjz-display { from { opacity:0; translate:0 6px } to { opacity:1; translate:0 0 } }
+html:not(.still) #cards .toy[data-lit] .fruit img { animation:mjz-suspend 2.9s ease-in-out infinite alternate }
+html:not(.still) #cards .toy[data-lit].grapes .fruit img { animation-delay:-2.4s; animation-duration:3.6s }
+html:not(.still) #cards .toy[data-lit] .fruit::before { animation:mjz-bead 3.2s ease-in-out infinite alternate }
+html:not(.still) #cards .toy[data-lit] .fruit::after { animation:mjz-bead 2.15s ease-in-out infinite alternate-reverse }
+html:not(.still) #skills .terminal[data-lit] .termhd i { animation:mjz-status 1.8s ease-in-out infinite alternate }
+html:not(.still) #skills .terminal > :not(.termhd) { animation:mjz-display .38s ease-out backwards }
+html.still #cards .toy .fruit img,html.still #cards .toy .line,html.still #games .pill,
+html.still #games .gameart span,html.still #skills .run { transform:none; transition:none }
+html.still #skills .tools button:is([aria-pressed=true],:hover,:focus-visible) :is(strong,span),
+html.still #games .pill:hover .icon,html.still #cards .toy .line:hover .icon { transform:none; transition:none }
+@media(min-width:681px) and (max-width:980px) {
+  #cards .toy { --lens-cx:50%; --lens-cy:26%; --lens-rx:57%; --lens-ry:43% }
+  #cards .fruit { flex:none; width:min(62%,235px) }
+}
+@media(max-width:680px) {
+  #cards .toy { --lens-cy:43%; padding-block:21px }
+  #cards .toy h3 { margin-top:0; margin-bottom:8px }
+  #cards .toy .line { padding:9px 14px; gap:8px; margin-top:14px }
+  #cards .fruit img { scale:1.17 }
+  #skills .terminal .termhd { font-size:clamp(12px,3.6vw,15px) }
+  #skills .tools button:is([aria-pressed=true],:hover,:focus-visible) :is(strong,span) { transform:translateX(9px) }
+}

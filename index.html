@@ -8,13 +8,25 @@
 <meta name="description" content="敏建哲的个人作品集。两个抖音账号累计播放 2,109 万次，独立游戏《雾港：禁止降落》《奶了个锅》，以及抖音兴趣卡和开源 AI 工具。">
 <meta property="og:title" content="敏建哲 MJZ · 个人作品集">
 <meta property="og:description" content="账号运营、个人独立游戏、抖音兴趣卡与开源 Skill。">
-<meta property="og:image" content="https://esa-m-jz.github.io/cover.jpg?v=27">
+<meta property="og:image" content="https://esa-m-jz.github.io/cover.jpg?v=4.1">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg?v=27" type="image/svg+xml">
+<link rel="icon" href="mark.svg?v=4.1" type="image/svg+xml">
+<link rel="preload" as="image" href="studio/min.webp" fetchpriority="high">
 <link rel="preload" href="fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="folio.css?v=27">
+<link rel="stylesheet" href="folio.css?v=4.1">
+<link rel="stylesheet" href="studio/scene.css">
+<link rel="stylesheet" href="glass.css">
+<script>try{const m=localStorage.getItem('mjz.motion');document.documentElement.classList.toggle('still',m?m==='off':matchMedia('(prefers-reduced-motion: reduce)').matches)}catch{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')}</script>
 <script defer src="rules.js"></script>
-<script defer src="work.js?v=27"></script>
+<script defer src="work.js?v=4.1"></script>
+<script defer src="studio/model.js"></script>
+<script defer src="studio/cpu.js"></script>
+<script defer src="studio/actor.js"></script>
+<script defer src="atmosphere.js"></script>
+<script defer src="glass.js"></script>
+<script defer src="studio/gsap.min.js"></script>
+<script defer src="studio/ScrollTrigger.min.js"></script>
+<script defer src="studio/motion.js"></script>
 </head>
 <body id="home">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -32,17 +44,28 @@
 
 <a href="#works" class="skip">跳到作品</a>
 <header><div class="bar">
-<a class="logo" href="#home" aria-label="敏建哲，首页">MJZ</a>
+<a class="logo lens" href="#home" aria-label="敏建哲，首页"><span>MJZ</span></a>
 <nav id="navigation" aria-label="主导航">
 <a href="#works">账号运营</a><a href="#games">独立游戏</a><a href="#cards">兴趣卡</a><a href="#skills">Skill 与工具</a><a href="#about">关于我</a>
 </nav>
-<div class="right"><a class="contact" href="#contact">联系我 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单"><span></span><span></span></button></div>
+<div class="right"><button id="motion" class="lens" aria-label="暂停动效" title="暂停动效"><svg aria-hidden="true" class="icon"><use href="#pause"/></svg></button><a class="contact lens" href="#contact">联系我 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单"><span></span><span></span></button></div>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="name">
-<div class="photograph"><picture><source media="(min-aspect-ratio: 13/10)" srcset="media/wide.webp"><img src="media/portrait.webp" alt="敏建哲，蓝调暮色中的半身肖像" fetchpriority="high" draggable="false"></picture></div>
+<div class="sky" aria-hidden="true"><div id="harbor"></div></div>
+<canvas id="aura" aria-hidden="true"></canvas>
+<div class="avatarScene"><button id="actor" aria-label="敏建哲的 3D 动画角色，移动指针或滑动手指转头，轻触点头，也可以使用方向键">
+<img alt="" src="studio/min.webp" fetchpriority="high" draggable="false"><canvas aria-hidden="true"></canvas>
+</button></div>
+<canvas id="motes" aria-hidden="true"></canvas>
+<div class="satellites">
+<div class="satellite cornOrb"><a target="_blank" rel="noopener" href="https://esa-m-jz.github.io/waxy-corn-squish/?v=yumibobo-final" class="orb lens" aria-label="玉米啵啵，点开试玩"><img src="assets/corn.webp" alt="" draggable="false"><span>玉米啵啵</span></a></div>
+<div class="satellite potOrb"><button data-open="pot" class="orb lens" aria-label="奶了个锅，查看游戏"><img src="assets/pot.webp" alt="" draggable="false"><span>奶了个锅</span></button></div>
+<div class="satellite padOrb"><button data-open="fog" class="orb lens" aria-label="雾港：禁止降落，查看游戏"><img src="assets/pad.webp" alt="" draggable="false"><span>雾港：禁止降落</span></button></div>
+<div class="satellite grapesOrb"><a target="_blank" rel="noopener" href="https://esa-m-jz.github.io/ice-shell-grapes/" class="orb lens" aria-label="冰壳葡萄，点开试玩"><img src="assets/grapes.webp" alt="" draggable="false"><span>冰壳葡萄</span></a></div>
+</div>
 <div class="identity">
-<h1 id="name">敏建哲</h1>
+<h1 id="name" aria-label="敏建哲"><span>敏</span><span>建</span><span>哲</span></h1>
 <div class="role">AI 内容创作者<i></i>独立游戏开发者</div>
 </div>
 <div class="figures">
@@ -52,8 +75,8 @@
 </div>
 <a href="#works" class="scroll" aria-label="向下浏览作品"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
 </section>
-<section id="works" class="paper section"><div class="wrap">
-<div class="sectiontitle"><div><span>01 &nbsp; / &nbsp; SOCIAL MEDIA</span><h2>账号运营</h2></div><p>54 条作品，两个抖音账号。<br>一个记录我走过的城市，一个用 AI 创作头像。</p></div>
+<section id="works" class="night section"><div class="wrap">
+<div class="sectiontitle"><div><span>SOCIAL MEDIA</span><h2>账号运营</h2></div><p>54 条作品，两个抖音账号。<br>一个记录我走过的城市，一个用 AI 创作头像。</p></div>
 <article class="account">
 <button class="fan travel" data-open="travel" aria-label="浏览 Esa_M 文旅作品"><img alt="" loading="lazy" src="img/p06.webp"><img alt="" loading="lazy" src="img/p05.webp"><img alt="" loading="lazy" src="img/p04.webp"></button>
 <div class="case">
@@ -75,7 +98,7 @@
 </div>
 </article></div></section>
 <section id="games" class="night section"><div class="wrap">
-<div class="sectiontitle"><div><span>02 &nbsp; / &nbsp; INDIE GAMES</span><h2>个人独立游戏</h2></div><a class="line" href="https://www.taptap.cn/developer/617180" target="_blank" rel="noopener">TapTap · Safla.的工作室 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
+<div class="sectiontitle"><div><span>INDIE GAMES</span><h2>个人独立游戏</h2></div><a class="line" href="https://www.taptap.cn/developer/617180" target="_blank" rel="noopener">TapTap · Safla.的工作室 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
 <div class="duo">
 <article>
 <button data-open="fog" class="gameart" aria-label="浏览雾港：禁止降落实机截图"><img loading="lazy" src="media/tap0.jpg" alt="雾港：禁止降落"><span><svg class="icon" aria-hidden="true"><use href="#grow"/></svg> 实机截图</span></button>
@@ -92,8 +115,8 @@
 <div class="actions"><a class="pill" href="https://www.taptap.cn/app/1246768" target="_blank" rel="noopener">TapTap 试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><a class="line" href="https://esa-m-jz.github.io/nailegeguo/" target="_blank" rel="noopener">体验早期原型 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div>
 </article>
 </div></div></section>
-<section id="cards" class="section paper"><div class="wrap">
-<div class="sectiontitle"><div><span>03 &nbsp; / &nbsp; MICRO INTERACTIONS</span><h2>抖音兴趣卡</h2></div><p>只用点击，怎么分辨糯玉米的软和冰壳的脆？</p></div>
+<section id="cards" class="section night"><div class="wrap">
+<div class="sectiontitle"><div><span>MICRO INTERACTIONS</span><h2>抖音兴趣卡</h2></div><p>只用点击，怎么分辨糯玉米的软和冰壳的脆？</p></div>
 <div class="duo">
 <article class="toy corn">
 <a class="fruit" href="https://esa-m-jz.github.io/waxy-corn-squish/?v=yumibobo-final" target="_blank" rel="noopener" aria-label="试玩玉米啵啵"><img src="assets/corn.webp" loading="lazy" alt="糯玉米"></a>
@@ -104,8 +127,8 @@
 <div><h3>冰壳葡萄</h3><p>在同一个位置连点几下。先是细小的裂纹，再掉下碎冰，最后才挤出果汁。</p>
 <a class="line" href="https://esa-m-jz.github.io/ice-shell-grapes/" target="_blank" rel="noopener">点开试玩 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></div></article>
 </div></div></section>
-<section id="skills" class="section paper"><div class="wrap">
-<div class="sectiontitle"><div><span>04 &nbsp; / &nbsp; OPEN SOURCE</span><h2>Skill 与工具</h2></div><p>做游戏时反复遇到的问题，我写成了三个开源工具。</p></div>
+<section id="skills" class="section night"><div class="wrap">
+<div class="sectiontitle"><div><span>OPEN SOURCE</span><h2>Skill 与工具</h2></div><p>做游戏时反复遇到的问题，我写成了三个开源工具。</p></div>
 <div class="lab"><div class="tools" role="group" aria-label="工具演示">
 <button data-tool="router" aria-pressed="true"><strong>Agent Skill Router</strong><span>根据任务匹配 Skill</span><svg class="icon" aria-hidden="true"><use href="#arr"/></svg></button>
 <button data-tool="gate" aria-pressed="false"><strong>Game Quality Gate</strong><span>检查游戏里的误触、连点与重开</span><svg class="icon" aria-hidden="true"><use href="#arr"/></svg></button>
@@ -113,7 +136,7 @@
 </div><div id="terminal" class="terminal"></div></div>
 </div></section>
 <section id="about" class="section night"><div class="wrap bio">
-<div><span class="label">05 &nbsp; / &nbsp; ABOUT ME</span><h2>关于我</h2></div>
+<div><span class="label">ABOUT ME</span><h2>关于我</h2></div>
 <div><h3>我最喜欢看人玩第一局。</h3>
 <p>我叫敏建哲，学播音与主持艺术，辅修 AI 产品设计与研发。做文旅短视频时，我会反复试开头那句话。拍养马岛时，我先写下“国内顶级的海水品质”，再等了两天，直到正午的阳光照清海底的沙纹，才按下录制键。</p>
 <p>做游戏以后，我开始关注另一件事。有人点了一颗葡萄，冰壳裂开了，他会接着点，还是就此划走？我会把破裂的过程一帧帧拆开，再把反复遇到的问题写进验收工具里。</p></div>

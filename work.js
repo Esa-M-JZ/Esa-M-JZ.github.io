@@ -1,6 +1,6 @@
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const icon=k=>'<svg aria-hidden="true" class="icon"><use href="#'+k+'"/></svg>';
-const repo='https://github.com/Esa-M-JZ/', pages='https://esa-m-jz.github.io/';
+const repo='https://github.com/Esa-M-JZ/';
 const fresh='target="_blank" rel="noopener"';
 const domImg=i=>'img/p'+String(i).padStart(2,'0')+'.webp';
 const channels={2:'https://v.douyin.com/9ybnyvJCFcI/',3:'https://v.douyin.com/MxZMH6SwmaY/'};
@@ -25,7 +25,7 @@ const exhibits={
 };
 
 const modal=$('#viewer'),zoom=$('#zoom'),deck=$('.deck'),slides=$('#slides'),subtitle=$('#caption'),auto=$('#auto');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const reduce={get matches(){return document.documentElement.classList.contains('still')}};
 let active, total, target, phase, frame, autoTimer, clock=0, pointer, panels, dots, playing=false;
 const wrapIndex=x=>(x%total+total)%total;
 const two=n=>String(n).padStart(2,'0');
